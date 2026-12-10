@@ -284,18 +284,18 @@
       },
       {
         "name": "config.fields",
-        "type": "Array of strings",
-        "description": "An array of fields to query. These fields can include dimensions (string values calculated from expressions) and metrics (number values calculated from expressions)."
+        "type": "Array of strings or objects",
+        "description": "An array of fields to query. These fields can include dimensions (string values calculated from expressions) and metrics (number values calculated from expressions). Plain strings are column names. Metrics are built with ds.sum, ds.count, ds.countDistinct, ds.min or ds.max, e.g. ds.sum('value__v', 'total'). Combine dimensions with ds.concat([...], alias) and ds.quote(text). When the fields include a metric, the results are grouped by the other fields. For Compass table definitions, see the Vault CRM Data Engine Dictionary in Vault CRM Help."
       },
       {
         "name": "config.where",
-        "type": "string",
-        "description": "Optional. Do not include if empty. The where statement, without the word 'where'."
+        "type": "object",
+        "description": "Optional. A condition object that filters the returned data, built with the query helpers, e.g. ds.eq('product_name__v', 'Cholecap'). Combine conditions with ds.allOf([...]) or ds.anyOf([...]). Other helpers: ds.notEq, ds.gt, ds.gte, ds.lt, ds.lte, ds.between, ds.in_, ds.isNull, ds.isNotNull, ds.not."
       },
       {
         "name": "config.sort",
-        "type": "Array of strings",
-        "description": "Optional. The API names and directions to sort the results by. e.g. ['Call_Date_vod__c DESC']"
+        "type": "Array of objects",
+        "description": "Optional. The fields and directions to sort the results by, built with ds.asc(field) or ds.desc(field). e.g. [ds.desc('total_treatments')]. You can sort by a metric's alias."
       },
       {
         "name": "config.limit",
